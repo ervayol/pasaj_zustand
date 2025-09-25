@@ -1,10 +1,11 @@
+/*
 //src/store/products.ts
 // -----------------------------
 import { create } from "zustand";
 
 /**
  * Product tipi — senin mevcut src/data/products.tsx ile uyumlu.
- */
+ * /
 export interface Product {
   id: string;
   name: string;
@@ -17,7 +18,7 @@ export interface Product {
 /**
  * Başlangıç ürünleri (senin elindeki products.tsx içeriğini aynen buraya koydum)
  * Eğer listeyi ayrı bir yerde tutmak istersen export ettiğim `initialProducts`'u kullan.
- */
+ *  /
 export const initialProducts: Product[] = [
   {
     id: "1",
@@ -134,3 +135,29 @@ export const useProductStore = create<ProductState>((set, get) => ({
 
 // kısa geçiş dönemi için direkt listeyi de export ediyorum (isteğe bağlı)
 export const products = initialProducts;
+
+
+*/
+
+"use client";
+import { create } from "zustand";
+import { products as initialProducts } from "@/data/products";
+
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
+interface ProductState {
+  products: Product[];
+  setProducts: (list: Product[]) => void;
+}
+
+export const useProductStore = create<ProductState>((set) => ({
+  products: initialProducts,
+  setProducts: (list) => set({ products: list }),
+}));

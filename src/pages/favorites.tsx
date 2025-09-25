@@ -187,7 +187,7 @@ export default function FavoritesPage() {
 }
 */
 //zustand
-"use client";
+//"use client";
 
 import RootLayout from "@/components/layout/RootLayout";
 import ProductCard from "@/components/ProductCard";

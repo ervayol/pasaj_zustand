@@ -1,3 +1,4 @@
+/*
 // src/store/favorites.ts
 // -----------------------------
 import { create } from "zustand";
@@ -6,7 +7,7 @@ import { Product } from "./products";
 /**
  * Favorites store: favorites dizisi + toggle/isFavorite fonksiyonları.
  * (Basit, synchronous; istersen persist ekleyebilirim.)
- */
+ *  /
 interface FavoritesState {
   favorites: Product[];
   toggleFavorite: (product: Product) => void;
@@ -102,3 +103,25 @@ export default function BestSellers() {
   );
 }
 */
+
+"use client";
+import { create } from "zustand";
+import { Product } from "./products";
+
+interface FavoritesState {
+  favorites: Product[];
+  toggleFavorite: (p: Product) => void;
+}
+
+export const useFavoritesStore = create<FavoritesState>((set, get) => ({
+  favorites: [],
+  toggleFavorite: (p) => {
+    const favs = get().favorites;
+    const exists = favs.find((f) => f.id === p.id);
+    if (exists) {
+      set({ favorites: favs.filter((f) => f.id !== p.id) });
+    } else {
+      set({ favorites: [...favs, p] });
+    }
+  },
+}));
